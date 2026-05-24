@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from api.models import Robot
+from api.notifications import Notifications
 from api.utils import get_session
 from api.tasks import send_telegram_notification
 
@@ -17,6 +18,7 @@ class Command(BaseCommand):
     bot_token = config("TELEGRAM_TOKEN")
     updates_url = f"https://api.telegram.org/bot{bot_token}/getUpdates"
     session = get_session()
+    notifications = Notifications()
 
     def handle(self, *args, **options):
         offset = 0
